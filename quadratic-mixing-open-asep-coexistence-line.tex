@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\zero}{\mathbf 0}
+\title{Quadratic mixing for open ASEP on the coexistence line}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Elboim and Schmid conjectured that the open asymmetric simple exclusion process on a segment of length $N$ mixes in
+time of order $N^2$ on the coexistence line. We prove the upper bound when the boundary rates satisfy Liggett's
+condition: for every asymmetry $q\in(0,1)$ and every left density $a\in(0,1/2)$, with right density $1-a$, the mixing
+time is at most $C(q,a)N^2$ with an explicit constant. For $q=1/2$ and $a=2/5$ one may take $C=10^{12}$. The proof
+lowers the left density by order $1/N$, which separates the mean currents of two stationary product systems by order
+$N$ over time $N^2$. An exponential bound on an ordered list of discrepancies turns this current difference into
+coalescence, and the change of rates costs a bounded factor.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 60K35, 60J27, 82C22.
+
+\noindent\textit{Keywords.} asymmetric simple exclusion, open boundaries, mixing time, coexistence line, coupling.
+
+\section{Introduction}
+Let $N\ge2$ and $q\in(0,1)$. The open asymmetric simple exclusion process (ASEP) on $\{1,\ldots,N\}$ is the
+continuous-time Markov chain on $\Omega=\{0,1\}^N$ in which each particle attempts to jump to the right at rate $1$ and
+to the left at rate $q$, a jump succeeding only onto an empty site, while particles enter at site $1$ at rate $\alpha$
+and leave it at rate $\gamma$, and enter at site $N$ at rate $\delta$ and leave it at rate $\beta$. We assume
+Liggett's condition
+\begin{equation}\label{eq:liggett}
+ \alpha+\gamma/q=1,\qquad \beta+\delta/q=1,
+\end{equation}
+under which the boundaries act as reservoirs of densities $a=\alpha$ and $b=1-\beta$. We write $X^{a,b}$ for this
+chain; its rates at the two ends are
+\[
+\begin{array}{c|cc}
+ &\text{insertion into a vacancy}&\text{removal of a particle}\\ \hline
+ \text{site }1 & a & q(1-a)\\
+ \text{site }N & qb & 1-b
+\end{array}
+\qquad (0<a,b<1).
+\]
+All attempt clocks are independent. From any state the chain can be emptied through the right end, and the reverse
+moves have positive rates, so $X^{a,b}$ is irreducible with a unique stationary law $\pi_N$. Write $\PP_\eta$ for the
+law of the chain started at $\eta$ and
+\[
+ t_N=\min\Big\{t\ge0:\ \max_{\eta\in\Omega,\ A\subseteq\Omega}\big|\PP_\eta(X^{a,b}_t\in A)-\pi_N(A)\big|\le\tfrac14\Big\}.
+\]
+
+Under Liggett's condition Schmid and Yang write $\mathsf a=(1-\alpha)/\alpha$ and $\mathsf b=(1-\beta)/\beta$, and the
+coexistence line is $\mathsf a=\mathsf b>1$~\cite[(1.5), (1.6)]{SY}. Since $\alpha=a$ and $\beta=1-b$, this is $b=1-a$
+with $a<1/2$. On this line the stationary law has a shock whose location is within total variation distance of order
+$1/N$ from the uniform law on the segment~\cite[Theorem~1.1]{SY}. For the totally asymmetric process ($q=0$) Elboim and Schmid proved that the
+mixing time on the coexistence line is of order $N^2$~\cite[Theorem~1.2]{ES}, and they conjectured the same order for
+the open ASEP~\cite[Conjecture~1.3(3)]{ES}. For the open ASEP, Gantert, Nestoridi and Schmid proved bounds of order $N$ in the high
+and low density phases and of order $N^3$ at the triple point~\cite{GNS} (see~\cite[Section~1.6]{ES}), Ferrari and
+Schmid studied the triple point~\cite{FS}, and Schmid and Yang studied mixing with light particles in parts of the
+high and low density phases~\cite{SYL}. We prove the upper bound of the conjecture under Liggett's condition.
+
+\begin{theorem}\label{thm:main}
+Let $q\in(0,1)$, $0<a<1/2$ and $b=1-a$. Let $\lambda\ge1$ be the least integer with $q^{2\lambda+1}\le(1-q)/2$, and put
+\begin{gather*}
+ A=\frac{2(\lambda+3)}{(1-q)(1-2a)},\qquad c=\min\Big(a,\frac1A\Big),\qquad \tau=\frac Ac,\\
+ \theta=Ac\Big(\frac1a+\frac q{1-a}\Big),\qquad p=\frac{(\lambda+3)^2}{2\big((1+q)\tau+(\lambda+3)^2\big)},
+\end{gather*}
+and $C(q,a)=\tau\,\lceil 2e^{\theta}/p^2\rceil$. Then $t_N\le C(q,a)N^2$ for every $N\ge2$.
+\end{theorem}
+
+\begin{corollary}\label{cor:point}
+For $q=1/2$, $a=2/5$ and $b=3/5$, that is, boundary rates $(2/5,3/10)$ at site $1$ and $(3/10,2/5)$ at site $N$,
+$t_N\le10^{12}N^2$ for every $N\ge2$.
+\end{corollary}
+
+\begin{proof}
+Here $\lambda=1$, since $q^3=1/8\le1/4=(1-q)/2$. Then $A=80$, $c=1/80$, $\tau=6400$, $\theta=5/2+5/6=10/3$ and
+$p=16/19232=1/1202$. Since $e<3$ and $3^{10/3}<39$, we get $2e^\theta/p^2<78\cdot1202^2<1.13\cdot10^8$, so
+$C(1/2,2/5)<6400\cdot1.13\cdot10^8<10^{12}$.
+\end{proof}
+
+The proof has three steps. Section~\ref{sec:current} bounds the variance of the current of a stationary product
+system. Section~\ref{sec:rank} couples the two extreme initial states of a chain whose left density is lowered and
+shows that once enough discrepancies have left through site $1$, the remaining ones die with high probability.
+Section~\ref{sec:proof} produces that current difference by lowering the left density by order $1/N$ for a time of
+order $N^2$, and pays for the change of rates with a second-moment bound on a likelihood ratio. The discrepancy
+argument is in the spirit of the current and second class particle methods of~\cite{GNS} and~\cite{FS}; here a one-sided change
+of reservoir lets a single ordered list of discrepancies carry the argument. The symbols are collected in
+Appendix~\ref{app:notation}.
+
+\section{The current of a stationary product system}\label{sec:current}
+We use the following graphical construction. Each bond $\{i,i+1\}$ carries a Poisson clock of rate $1+q$. At a ring
+the two bits on the bond are sorted into increasing order with probability $1/(1+q)$ (a right arrow) and into
+decreasing order otherwise (a left arrow), independently of everything else. Boundary clocks set a bit to one or to
+zero. Both sorts are coordinatewise monotone, since they replace the pair by its minimum and maximum in some order.
+Several chains driven by the same clocks are said to share clocks. For two chains whose reservoir parameters are
+ordered, we use common clocks at the smaller rate of each kind and independent extra clocks for the larger rate;
+extra insertions in the upper chain and extra removals in the lower chain preserve the order.
+
+For a chain $Y$ let $J_Y(t)$ be the number of successful insertions minus the number of successful removals at site
+$1$ up to time $t$.
+
+\begin{lemma}\label{lem:order}
+Let $Y\le Y'$ be two chains sharing their left clocks. Then $J_Y(t)\ge J_{Y'}(t)$. If they share all their clocks,
+then also $J_Y(t)-J_{Y'}(t)\le N$.
+\end{lemma}
+
+\begin{proof}
+A shared left event changes the two currents differently only when site $1$ differs, that is $Y_1=0$ and $Y'_1=1$;
+then an insertion succeeds only in $Y$ and a removal only in $Y'$, and either way $J_Y-J_{Y'}$ grows by one. If all
+clocks are shared, every such event removes one discrepancy, bulk sorts preserve the number $\sum_x(Y'_x-Y_x)$ of
+discrepancies, and the right boundary can only remove them. There are at most $N$ at time $0$.
+\end{proof}
+
+\begin{lemma}\label{lem:var}
+For $0<z<1$ the product law $\nu_z=\Ber(z)^{\otimes N}$ is invariant for $X^{z,z}$. Started from $\nu_z$, the left
+current satisfies
+\[
+ \E J(t)=t\,j(z),\qquad j(z)=(1-q)z(1-z),\qquad \Var J(t)\le(1+q)z(1-z)\,t\le\frac{1+q}4\,t.
+\]
+\end{lemma}
+
+\begin{proof}
+For invariance, divide the incoming minus outgoing probability flow at a state $\eta$ by $\nu_z(\eta)$. The bond
+$\{i,i+1\}$ contributes $(1-q)(\eta_{i+1}-\eta_i)$, because the configurations $10$ and $01$ on it have equal weight.
+The two ends contribute $(1-q)(\eta_1-z)$ and $(1-q)(z-\eta_N)$, using the one-site odds $z/(1-z)$. The sum telescopes
+to zero. The left current has intensity $f(\eta_1)=z(1-\eta_1)-q(1-z)\eta_1$, whose mean under $\nu_z$ is $j(z)$.
+
+Let $Y=X^{z,z}$ start from $\nu_z$. For $c\in\{0,1\}$ let $g_c(s)$ be the mean of $Y_1(s)-z$ when the first bit
+starts at $c$ and the others are distributed as $\Ber(z)^{\otimes(N-1)}$. Monotonicity gives $g_1\ge g_0$, and
+stationarity gives $zg_1+(1-z)g_0=0$, so $g_1\ge0\ge g_0$. At a time $s$ the state has law $\nu_z$; an insertion occurs
+with intensity $z\one_{\{\eta_1=0\}}$ and sets the first bit to one, a removal occurs with intensity
+$q(1-z)\one_{\{\eta_1=1\}}$ and sets it to zero, and in either case the other bits keep their product law. Summing over
+the events of $J$,
+\[
+ \Cov\big(J(t),Y_1(t)\big)=\int_0^t z(1-z)\big[g_1(t-s)-q\,g_0(t-s)\big]\,ds\ \ge0 .
+\]
+The number of boundary attempts up to time $t$ has a finite second moment, which justifies these computations. A
+successful event changes $J^2$ by $1\pm2J$, with $J$ taken just before the event, so
+\[
+ \frac{d}{dt}\E J(t)^2=(1+q)z(1-z)+2\E\big[J(t)f(Y_1(t))\big].
+\]
+Since $f(x)=z-(z+q(1-z))x$ and $\frac d{dt}(\E J(t))^2=2j(z)\E J(t)$, this gives
+\[
+ \frac{d}{dt}\Var J(t)=(1+q)z(1-z)-2\big(z+q(1-z)\big)\Cov\big(J(t),Y_1(t)\big)\le(1+q)z(1-z).
+\]
+Integration proves the bound.
+\end{proof}
+
+\section{Discrepancies indexed by rank}\label{sec:rank}
+Fix $0<r<b$. Run three chains
+\[
+ \begin{array}{c|ccc}
+  &D&U&H\\ \hline
+ \text{parameters}&(r,b)&(r,b)&(b,b)\\
+ \text{initial state}&\zero&\one&\one
+ \end{array}
+\]
+where $\zero$ and $\one$ are the empty and the full configuration. All three share the bulk and right clocks. At site
+$1$ they share insertions at rate $r$ and removals at rate $q(1-b)$; in addition $H$ alone has insertions at rate
+$b-r$, and $D$ and $U$ together have removals at rate $q(b-r)$. These are the rates of the three chains, and
+$D\le U\le H$ at all times. Put
+\[
+ d(t)=J_H(t)-J_D(t),\qquad m(t)=\sum_{x=1}^N\big(H_x(t)-D_x(t)\big).
+\]
+A site with $H_x=1$ and $D_x=0$ is an \emph{outer discrepancy}. At time $t$ we give the outer discrepancies, from left
+to right, the consecutive integer ranks $1-d(t),\ldots,m(t)-d(t)$, and we call the bit of $U$ at the site of rank $i$
+the \emph{mark} $w_i$. All other marks are set to zero. Since $D\le U\le H$, the chains $U$ and $D$ agree exactly when
+all marks vanish. At time $0$ the ranks are $1,\ldots,N$ and all marks are one.
+
+The ranks change as follows.
+\begin{itemize}
+\item At site $1$, an extra insertion for $H$ into a common vacancy, or an extra removal for $D,U$ of a common particle,
+creates an outer discrepancy with mark zero; $m$ and $d$ grow by one, so the new discrepancy takes the new lowest rank
+and the other ranks are unchanged. A common insertion or a common removal at an outer discrepancy at site $1$ deletes
+it; $m$ and $d$ drop by one and the other ranks are unchanged. An extra removal for $D,U$ at an outer discrepancy can
+reset its mark to zero.
+\item At site $N$, a common update can delete the last outer discrepancy; $d$ is unchanged.
+\item A bulk ring on a bond with exactly one outer discrepancy either moves the discrepancy and its mark together or
+leaves both in place, since the other site carries the same bit in all three chains. On a bond whose two sites are
+both outer discrepancies, $H$ reads $11$ and $D$ reads $00$, so neither changes, while the two consecutive marks are
+sorted by the arrow.
+\end{itemize}
+
+Fix a time $T$. Let $\mathcal S$ be the information consisting of all ring times and places, all boundary types, and
+the directions of all bulk rings except those on bonds whose two sites are outer discrepancies just before the ring.
+The paths of $H$ and $D$, and hence $d$ and $m$, are determined by $\mathcal S$. Given $\mathcal S$, the omitted
+directions are independent, right with probability $1/(1+q)$: one may draw directions only when $H$ or $D$ needs them,
+and then draw the rest, and the decision to omit a direction depends only on $H$ and $D$, which do not see it.
+
+\begin{lemma}\label{lem:rank}
+For every integer $k\ge0$, on the event $\{d(T)\ge N+k\}$,
+\[
+ \PP\big(U(T)\ne D(T)\mid\mathcal S\big)\le\frac{q^{k+1}}{1-q} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S_i=\sum_{j\le i}w_j$ and $F_i=q^{-S_i}-1$ for $i\in\mathbb Z$. We show that at every time,
+\begin{equation}\label{eq:envelope}
+ \E\big(F_i\mid\mathcal S\big)\le q^{-i}\qquad(i\in\mathbb Z).
+\end{equation}
+At time $0$, $S_i=\max(0,\min(i,N))$, so~\eqref{eq:envelope} holds. Creating a zero mark, deleting a mark and
+resetting a mark do not increase any $F_i$. A sort of the marks at ranks $i,i+1$ changes only $F_i$. If the two marks
+differ, the new value of $F_i$ is $F_{i-1}$ after a right arrow and $F_{i+1}$ after a left arrow. If both are one, then
+with $s=S_{i-1}$ the values $F_{i-1},F_i,F_{i+1}$ are $q^{-s}-1$, $q^{-s-1}-1$ and $q^{-s-2}-1$, and
+\[
+ \frac1{1+q}\big(q^{-s}-1\big)+\frac q{1+q}\big(q^{-s-2}-1\big)=q^{-s-1}-1 .
+\]
+If both are zero the three values coincide. In every case the conditional mean of the new $F_i$ is
+$\frac1{1+q}F_{i-1}+\frac q{1+q}F_{i+1}$, and
+\[
+ \frac1{1+q}q^{-(i-1)}+\frac q{1+q}q^{-(i+1)}=q^{-i},
+\]
+so~\eqref{eq:envelope} is preserved.
+On $\{d(T)\ge N+k\}$ the largest rank is $m(T)-d(T)\le-k$, so a surviving mark forces $S_{-k}\ge1$ and
+$F_{-k}\ge q^{-1}-1$. By Markov's inequality and~\eqref{eq:envelope} at $i=-k$,
+\[
+ \PP\big(U(T)\ne D(T)\mid\mathcal S\big)\le\frac{q^{k}}{q^{-1}-1}=\frac{q^{k+1}}{1-q}. \qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+Let $\lambda$, $A$, $c$, $\tau$, $\theta$ and $p$ be as in Theorem~\ref{thm:main}, and put
+\[
+ \epsilon=\frac cN,\qquad r=a-\epsilon,\qquad T=\tau N^2 .
+\]
+Since $c\le a$ and $N\ge2$, we have $a/2\le r<a<b$, so all rates below are positive.
+
+\emph{A current difference.} Run the triple of Section~\ref{sec:rank} with this $r$, and add a chain $L=X^{r,r}$ started
+empty that shares the bulk and left clocks of $D$, with right clocks coupled monotonically. At site $N$ the chain $L$
+inserts at the smaller rate $qr<qb$ and removes at the larger rate $1-r>1-b$, so $L\le D$, and
+Lemma~\ref{lem:order} gives $J_D(T)\le J_L(T)$. Let $H^*$ and $L^*$ share all clocks with $H$ and $L$ respectively,
+and start from $\nu_b$ and $\nu_r$, independent of the clocks. Then $H^*\le H$ and $L^*\ge L$, so by
+Lemma~\ref{lem:order}, $J_H(T)\ge J_{H^*}(T)-N$ and $J_L(T)\le J_{L^*}(T)+N$. Altogether
+\begin{equation}\label{eq:compare}
+ d(T)\ge J_H(T)-J_L(T)\ge W-2N,\qquad W=J_{H^*}(T)-J_{L^*}(T).
+\end{equation}
+Since $j(b)=j(a)$ and $a(1-a)-r(1-r)=\epsilon(1-2a)+\epsilon^2$, Lemma~\ref{lem:var} gives
+\[
+ \E W=T(1-q)\big(\epsilon(1-2a)+\epsilon^2\big)\ge\tau N^2(1-q)(1-2a)\frac cN=2(\lambda+3)N,
+\]
+and, allowing any correlation between the two currents,
+$\Var W\le2\Var J_{H^*}(T)+2\Var J_{L^*}(T)\le(1+q)T$. Let $V=W-(\lambda+3)N$, so $\E V\ge(\lambda+3)N$. By the
+Cauchy--Schwarz inequality $\E V\le\E[V\one_{\{V>0\}}]\le(\E[V^2]\PP(V>0))^{1/2}$, hence
+\[
+ \PP(V>0)\ge\frac{(\E V)^2}{\Var V+(\E V)^2}\ge\frac{(\lambda+3)^2}{(1+q)\tau+(\lambda+3)^2}=2p .
+\]
+On $\{V>0\}$, \eqref{eq:compare} gives $d(T)>(\lambda+1)N$. This event is $\mathcal S$-measurable, and $V$ is used
+only to bound its probability. Lemma~\ref{lem:rank} with $k=\lambda N$ and the choice of $\lambda$ give, for $N\ge2$,
+$q^{\lambda N+1}/(1-q)\le q^{2\lambda+1}/(1-q)\le1/2$, so
+\begin{equation}\label{eq:meet}
+ \PP\big(U(T)=D(T)\big)\ge\tfrac12\,\PP\big(d(T)\ge(\lambda+1)N\big)\ge p .
+\end{equation}
+
+\emph{Returning to the original rates.} Keep only the graphical construction of $D$ and $U$ up to time $T$, merging
+clock streams of the same type, so that the left clocks are insertions at rate $r$ and removals at rate $q(1-r)$. Let
+$Q$ be its law and $P$ the law of the same construction with left rates $a$ and $q(1-a)$; every other clock is the
+same under $P$ and $Q$. Let $E$ be the event that the graphical map from time $0$ to time $T$ sends $\zero$ and $\one$
+to the same state. By monotonicity the map is then constant, and~\eqref{eq:meet} gives $Q(E)\ge p$.
+
+For a Poisson clock whose rate changes from $\mu>0$ to $\mu'>0$, the likelihood ratio of a path with $n$ rings on
+$[0,T]$ is $e^{-(\mu'-\mu)T}(\mu'/\mu)^n$, because the ring times given $n$ have the same law. Its second moment under
+the rate-$\mu$ law is
+\[
+ \sum_{n\ge0}e^{-\mu T}\frac{(\mu T)^n}{n!}e^{-2(\mu'-\mu)T}\Big(\frac{\mu'}\mu\Big)^{2n}=\exp\Big(\frac{T(\mu'-\mu)^2}\mu\Big).
+\]
+The insertion rate changes by $\epsilon$ from $a$ and the removal rate by $q\epsilon$ from $q(1-a)$, independently, so
+\[
+ \E_P\Big[\Big(\frac{dQ}{dP}\Big)^2\Big]=\exp\Big(T\epsilon^2\Big(\frac1a+\frac q{1-a}\Big)\Big)=e^{\theta}.
+\]
+By the Cauchy--Schwarz inequality, $P(E)\ge Q(E)^2e^{-\theta}\ge p^2e^{-\theta}$.
+
+\emph{Mixing.} Under $P$ run $M=\lceil2e^\theta/p^2\rceil$ consecutive blocks of length $T$. Their graphical maps are
+independent. Couple the chain started at $\eta$ with a chain started from $\pi_N$ by the same clocks; after the first
+block whose map is constant they agree forever. So for every $\eta$ and $A$,
+\[
+ \big|\PP_\eta(X_{MT}\in A)-\pi_N(A)\big|\le\big(1-p^2e^{-\theta}\big)^M\le e^{-2}<\tfrac14,
+\]
+and $t_N\le MT=C(q,a)N^2$. \qed
+
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{General boundary rates.} Does $t_N=O(N^2)$ hold on the whole coexistence line, for boundary rates
+$(\alpha,\gamma,\beta,\delta)$ that do not satisfy~\eqref{eq:liggett}? The proof above uses~\eqref{eq:liggett} to
+describe every chain it compares, including the stationary product systems of Lemma~\ref{lem:var} and the tilted chain,
+by its two reservoir densities alone.
+\item \emph{The lower bound and the absence of cutoff.} The other two parts of~\cite[Conjecture~1.3(3)]{ES} are a lower
+bound of order $N^2$ and the absence of cutoff for the ASEP. The present argument gives neither: it only shows that a
+constant map appears in each block of length $\tau N^2$ with probability bounded below.
+\item \emph{The constant.} The constant $C(q,a)$ is very large; it comes from the second-moment bound
+$P(E)\ge Q(E)^2e^{-\theta}$, which squares a small coalescence probability. What is the order of $t_N/N^2$ in $q$ and
+$a$, in particular as $a\to1/2$, where the coexistence line meets the triple point and $A$ blows up?
+\item \emph{Weak asymmetry.} As $q\to1$ the constant blows up through the factor $1-q$ in $A$ and through $\lambda$. If
+$1-q$ tends to zero with $N$, as in the triple-point analysis of~\cite{FS}, what is the order of the mixing time on the
+coexistence line?
+\item \emph{Special initial states.} The bound is for the worst initial state. Is the mixing time from the empty or the
+full configuration of smaller order?
+\end{enumerate}
+
+\section*{Code and data availability}
+The file \texttt{check\_constants.py} (Python~3, standard library, exact rational arithmetic) recomputes the constants
+of Corollary~\ref{cor:point}: $\lambda$, $A$, $c$, $\tau$, $\theta$, $p$ and the bound $C(1/2,2/5)<10^{12}$. It is
+distributed with the source files at
+\url{https://github.com/yspennstate/quadratic-mixing-open-asep-coexistence-line}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which Conjecture~1.3(3) of Elboim and Schmid~\cite{ES} was taken.
+Results known before this work are those of Elboim and Schmid~\cite{ES}, Ferrari and Schmid~\cite{FS}, Gantert,
+Nestoridi and Schmid~\cite{GNS}, and Schmid and Yang~\cite{SY} and~\cite{SYL}, as cited; Theorem~\ref{thm:main} is new. An OpenAI
+Codex agent (model gpt-6.3-astra, reasoning effort xhigh) wrote the proof for $q=1/2$, $a=2/5$. A second Codex agent (model gpt-6.3-astra, reasoning effort xhigh), given that
+manuscript as an auditor, checked it line by line and gave a second proof of the rank estimate; this audit covers
+the case $q=1/2$, $a=2/5$ only. A Claude Opus 5.5 (Anthropic) agent checked every step by hand, read Conjecture~1.3,
+Theorem~1.2 and Section~1.6 of~\cite{ES} and Theorem~1.1 and (1.5)--(1.6) of~\cite{SY} in the sources, extended the
+argument to the whole coexistence line under Liggett's condition, and wrote the present text and
+\texttt{check\_constants.py}, which uses exact rational arithmetic and was run. A second Claude Opus 5.5 agent checked
+Sections~\ref{sec:current}--\ref{sec:proof} and the corollary for general $q$ and $a$ from the text, re-deriving the
+constants independently. Claude Fable 5.2 (Anthropic) was consulted as a reviewer of the checks and of the attributions. In all, four agents worked on the paper, in sequence, each from the previous one's written output. No proof assistant was used. The human author directed and authorized the final
+release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and
+sole scholarly responsibility.
+
+\begin{thebibliography}{GNS}
+\bibitem[ES]{ES} D.~Elboim and D.~Schmid, \emph{Mixing times and cutoff for the TASEP in the high and low density
+phase}, Probab. Math. Phys. \textbf{5} (2024), 413--459. arXiv:2208.08306. \url{https://doi.org/10.2140/pmp.2024.5.413}
+\bibitem[FS]{FS} P.~L.~Ferrari and D.~Schmid, \emph{Mixing times for the open ASEP at the triple point}, preprint,
+2025. arXiv:2501.03951.
+\bibitem[GNS]{GNS} N.~Gantert, E.~Nestoridi and D.~Schmid, \emph{Mixing times for the simple exclusion process with
+open boundaries}, Ann. Appl. Probab. \textbf{33} (2023), 1172--1212. arXiv:2003.03781.
+\url{https://doi.org/10.1214/22-AAP1839}
+\bibitem[SY]{SY} D.~Schmid and Z.~Yang, \emph{Sharp approximations for the stationary measures of the open ASEP II:
+The coexistence line}, preprint, 2026. arXiv:2610.37636.
+\bibitem[SYL]{SYL} D.~Schmid and Z.~Yang, \emph{The open ASEP with light particles}, Probab. Theory Related Fields
+\textbf{195} (2026), 1455--1503. arXiv:2409.00849. \url{https://doi.org/10.1007/s00440-026-01486-w}
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+$N,\Omega,q$ & length of the segment, state space, left jump rate\\
+$X^{a,b}$, $a,b$ & open ASEP with reservoir densities $a$ (site $1$) and $b$ (site $N$)\\
+$\pi_N,t_N$ & stationary law, mixing time at level $1/4$\\
+$\zero,\one$ & empty and full configurations\\
+$\nu_z=\mathrm{Ber}(z)^{\otimes N}$ & product Bernoulli law of density $z$\\
+$J_Y(t)$, $j(z)$ & net number of particles entering chain $Y$ at site $1$; stationary flux\\
+$D,U,H$ & tilted chains from $\zero$ and $\one$, upper comparison chain from $\one$\\
+$L,H^*,L^*$ & lower comparison chain, stationary copies of $H$ and $L$\\
+$d,m$ & $J_H-J_D$, number of outer discrepancies\\
+$w_i,S_i,F_i$ & mark at rank $i$, number of marks one up to rank $i$, $q^{-S_i}-1$\\
+$\mathcal S$ & revealed information\\
+$\lambda,A,c,\tau,\theta,p$ & constants of Theorem~\ref{thm:main}\\
+$\epsilon,r,T$ & density change, lowered density, block length\\
+$W,V$ & difference of stationary currents, $W-(\lambda+3)N$\\
+$P,Q,E$ & laws with original and lowered left rates, constant-map event
+\end{tabular}
+\end{center}
+\end{document}

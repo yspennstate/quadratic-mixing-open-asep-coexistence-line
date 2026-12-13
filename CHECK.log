@@ -1,0 +1,17 @@
+PASS lambda = 1
+PASS A = 80
+PASS c = 1/80
+PASS tau = 6400
+PASS theta = 10/3
+PASS p = 1/1202
+PASS 3^10 < 39^3
+PASS 2*39/p^2 = 78*1202^2 < 1.13e8
+PASS C(1/2,2/5) <= tau*ceil(78*1202^2) < 1e12
+C upper bound: 721246156800
+PASS a - c/2 > 0
+PASS current identity N=2..49 (failures: [])
+PASS negative control trips (wrong identity fails on 48 of 48 N)
+PASS j(a) = j(b)
+PASS tau (1-q)(1-2a) c = 2(lambda+3)
+PASS q^(2 lambda+1)/(1-q) <= 1/2
+ALL PASS
