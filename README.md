@@ -9,3 +9,5 @@ Elboim and Schmid conjectured that the open asymmetric simple exclusion process 
 - `quadratic-mixing-open-asep-coexistence-line.tex`, `quadratic-mixing-open-asep-coexistence-line.pdf`: the paper. The bibliography is inside the .tex; it compiles with pdflatex run twice.
 - `check_constants.py`: checks the numerical constants of the proof in exact rational arithmetic (Python 3, standard library only). Run `python check_constants.py`; it prints each check and ends with `ALL PASS`.
 - `CHECK.log`: the output of that run.
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25143995
