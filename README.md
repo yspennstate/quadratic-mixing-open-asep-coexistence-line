@@ -11,3 +11,5 @@ Elboim and Schmid conjectured that the open asymmetric simple exclusion process 
 - `CHECK.log`: the output of that run.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25143995
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25143994 (all versions); current version https://doi.org/10.5281/zenodo.25160141
